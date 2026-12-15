@@ -16,7 +16,7 @@
 [![Open VSX](https://img.shields.io/open-vsx/v/ric-v/nexql-themes?style=for-the-badge&logo=eclipseide&logoColor=white&label=open%20vsx&color=7C3AED)](https://open-vsx.org/extension/ric-v/nexql-themes)
 [![License](https://img.shields.io/badge/core-MIT-informational?style=for-the-badge)](https://github.com/NexQL-OSS/core/blob/main/LICENSE)
 
-[**Docs**](https://nexql.astrx.dev/) · [**MCP docs**](https://nexql.astrx.dev/mcp) · [**Themes preview**](https://nexql.astrx.dev/themes) · [**Issues**](https://github.com/NexQL-OSS/core/issues) · [**support@astrx.dev**](mailto:support@astrx.dev)
+[**Docs**](https://nexql.astrx.dev/) · [**MCP docs**](https://nexql.astrx.dev/mcp) · [**Themes preview**](https://nexql.astrx.dev/themes) · [**Desktop**](https://nexql.astrx.dev/desktop) · [**Issues**](https://github.com/NexQL-OSS/core/issues) · [**support@astrx.dev**](mailto:support@astrx.dev)
 
 
 <a href="https://www.producthunt.com/products/nexql?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-nexql" target="_blank" rel="noopener noreferrer"><img alt="NexQL - AI-native Postgres tooling, All in VS Code | Product Hunt" width="150" height="34" src="https://api.producthunt.com/widgets/embed-image/v1/featured.png?post_id=1198080&amp;theme=neutral&amp;t=1784198674691"></a>
@@ -90,9 +90,10 @@ nexql=# \dt
  website       | website   | public  | —
  .github       | meta      | public  | Apache-2.0
  mcp           | server    | public  | GPL-3.0-only
+ desktop       | app       | public  | Apache-2.0 OR GPL-3.0-only
  pro           | addon     | private | proprietary
  backend       | api       | private | proprietary
-(7 rows)
+(8 rows)
 ```
 
 | Repo | What it is |
@@ -102,6 +103,7 @@ nexql=# \dt
 | [**website**](https://github.com/NexQL-OSS/website) | The public site and docs behind [nexql.astrx.dev](https://nexql.astrx.dev/). |
 | [**.github**](https://github.com/NexQL-OSS/.github) | This profile and org-wide health files. |
 | [**mcp**](https://github.com/NexQL-OSS/mcp) | Standalone Postgres MCP server (Rust) — schema-aware, read-only by default, installable in Claude Desktop, Cursor, VS Code Copilot, Zed, and other MCP clients. GPL-3.0-only from v0.2.0 (v0.1.6 and earlier were Apache-2.0). [Docs ↗](https://nexql.astrx.dev/mcp) |
+| [**desktop**](https://github.com/NexQL-OSS/desktop) | NexQL Desktop — a native PostgreSQL workbench in Rust and GPUI. Starts every connection in READ mode, shares its config, policy and schema index with `mcp` and the VS Code extension. Public beta, builds are not code-signed yet. Apache-2.0 OR GPL-3.0-only (per its `Cargo.toml`). [Site ↗](https://nexql.astrx.dev/desktop) |
 | **pro** `private` | Premium add-on — AI chat, in-process MCP server, Plan Studio, backup/restore, schema designer. Builds only against a core checkout. |
 | **backend** `private` | License, payment, and cloud-sync API. |
 
@@ -118,6 +120,7 @@ flowchart LR
 
     pro["pro<br/><i>private add-on</i>"]
     mcp["mcp<br/><i>public · GPL-3.0-only</i>"]
+    desktop["desktop<br/><i>native app · public beta</i>"]
     backend["backend<br/><i>license · payment · sync</i>"]
     site["website<br/><i>nexql.astrx.dev</i>"]
     pg[("PostgreSQL<br/>Neon · Supabase · Timescale · Yugabyte")]
@@ -127,6 +130,8 @@ flowchart LR
     pro -.->|"bundled at build as @nexql/pro"| core
     core -->|"spawns bundled binary (stdio)"| mcp
     mcp -->|"read-only tools"| agents
+    desktop -->|"shared crates and config"| mcp
+    desktop -->|"direct connection"| pg
     core -->|"license check"| backend
     site -->|"checkout"| backend
     themes -.->|"shared design language"| core
@@ -140,7 +145,7 @@ licensed repo (GPL-3.0-only) — core invokes its binary as a subprocess, keepin
 
 ## What you get
 
-⚡ **SQL notebooks** · 📊 **live dashboard** · 🌳 **database explorer** · 🏗️ **visual table designer** · 🛡️ **query safety analyzer** · 🤖 **schema-aware AI** · 🔌 **MCP server**
+⚡ **SQL notebooks** · 📊 **live dashboard** · 🌳 **database explorer** · 🏗️ **visual table designer** · 🛡️ **query safety analyzer** · 🤖 **schema-aware AI** · 🔌 **MCP server** · 🖥️ **native desktop app**
 
 <details>
 <summary><b>Query &amp; notebooks</b></summary>
@@ -214,13 +219,24 @@ ext install ric-v.nexql-themes        -- the themes
 Or open the Extensions panel and search **NexQL**. Then run `NexQL: Add Connection` and point it at
 a database — the explorer, notebooks, and dashboard are available immediately.
 
+**Claude Code:** add the MCP server as a plugin.
+
+```text
+/plugin marketplace add NexQL-OSS/mcp
+/plugin install nexql-mcp@nexql
+```
+
+**Other MCP clients:** `npx -y nexql-mcp@latest setup`, or the Claude Desktop bundle at [nexql.astrx.dev/mcp/install](https://nexql.astrx.dev/mcp/install).
+
+**Desktop app (public beta):** download from the [desktop releases](https://github.com/NexQL-OSS/desktop/releases/latest). Builds are not code-signed yet; see [nexql.astrx.dev/desktop](https://nexql.astrx.dev/desktop).
+
 ---
 
 <div align="center">
 
-**[Documentation](https://nexql.astrx.dev/)** · **[MCP docs](https://nexql.astrx.dev/mcp)** · **[Theme gallery](https://nexql.astrx.dev/themes)** · **[Report an issue](https://github.com/NexQL-OSS/core/issues)** · **[support@astrx.dev](mailto:support@astrx.dev)**
+**[Documentation](https://nexql.astrx.dev/)** · **[MCP docs](https://nexql.astrx.dev/mcp)** · **[Theme gallery](https://nexql.astrx.dev/themes)** · **[Desktop](https://nexql.astrx.dev/desktop)** · **[Report an issue](https://github.com/NexQL-OSS/core/issues)** · **[support@astrx.dev](mailto:support@astrx.dev)**
 
-<sub>core and vsc-themes are MIT. mcp is GPL-3.0-only. pro and backend are proprietary.<br/>
+<sub>core and vsc-themes are MIT. mcp is GPL-3.0-only. desktop is Apache-2.0 OR GPL-3.0-only. pro and backend are proprietary.<br/>
 Maintained by <a href="https://me.astrx.dev">Richie Varghese</a>.<br/>
 Built for people who want power, elegance, and speed — all inside the editor.</sub>
 
